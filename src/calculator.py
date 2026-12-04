@@ -6,3 +6,8 @@ def calculate_monthly_interest(debt: Debt) -> Decimal:
     monthly_interest_rate = annual_interest_rate / 12
     monthly_interest_payment = debt.balance * monthly_interest_rate
     return monthly_interest_payment.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+def calculate_principal_payment(debt: Debt) -> Decimal:
+    monthly_interest = calculate_monthly_interest(debt)
+    principal_payment = debt.monthly_payment - monthly_interest
+    return principal_payment.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
