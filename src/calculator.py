@@ -18,34 +18,16 @@ def calculate_remaining_balance(debt: Debt) -> Decimal:
     return remaining_balance.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 
 def calculate_payoff_months(debt: Debt) -> int:
-    temp_debt = Debt(debt.name, debt.balance, debt.interest_rate, debt.monthly_payment)
-    payoff_months = 0
-
-    if temp_debt.balance == 0:
-        return 0
-
-    elif temp_debt.monthly_payment <= calculate_monthly_interest(temp_debt):
-        raise ValueError("This monthly payment will never pay off this debt")
-    
-    while temp_debt.balance > 0:
-        temp_debt.balance = calculate_remaining_balance(temp_debt)
-        payoff_months += 1
-   
+    schedule = generate_amortization_schedule(debt)
+    payoff_months = len(schedule)
     return payoff_months
 
 def calculate_total_interest(debt: Debt) -> Decimal:
-    temp_debt = Debt(debt.name, debt.balance, debt.interest_rate, debt.monthly_payment)
+    schedule = generate_amortization_schedule(debt)
     interest_accumulation = Decimal("0.00")
 
-    if temp_debt.balance == 0:
-        return Decimal("0.00")
-
-    elif temp_debt.monthly_payment <= calculate_monthly_interest(temp_debt):
-        raise ValueError("This monthly payment will never pay off this debt")
-
-    while temp_debt.balance > 0:
-        interest_accumulation += calculate_monthly_interest(temp_debt)
-        temp_debt.balance = calculate_remaining_balance(temp_debt)
+    for row in schedule:
+        interest_accumulation += row["interest_payment"]
             
     return interest_accumulation
 
