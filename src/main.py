@@ -14,8 +14,8 @@ print("\nDEBT INFORMATION:\n")
 
 # print("Please insert Debt Name, Outstanding Balance, Interest Rate, Monthly Payment")
 
-# debt = Debt("Auto Loan", 49700.18, 5.29, 947 )
-debt = Debt("Auto Loan", 1000, 12, 300)
+debt = Debt("Auto Loan", 49744.07, 5.29, 947)
+# debt = Debt("Auto Loan", 42000.00, 5.90, 687)
 print(debt)
 try:
     table_data = generate_amortization_schedule(debt)
