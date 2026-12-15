@@ -1,4 +1,3 @@
-import sys
 from src.debt import Debt
 from decimal import Decimal
 import pandas as pd
@@ -10,19 +9,38 @@ print('============================================================')
 print("             DEBTFREE - DEBT PAYOFF PLANNER"                 )
 print('============================================================')
 
-print("\nDEBT INFORMATION:\n")
+while True:
+    try:
+        debt_name = input("Please enter debt name: ")
+        debt_balance = input("Please enter balance owed: ")
+        debt_interest_rate = input("Please enter annual interest rate (%): ")
+        debt_monthly_payment = input("Please enter your monthly payment: ")
+        debt = Debt(debt_name, debt_balance, debt_interest_rate, debt_monthly_payment)
+        break
+    except (ValueError, TypeError) as error:
+        print(f"\nERROR: {error}")
+        print("Please correct the invalid information and try again.\n")
 
-# print("Please insert Debt Name, Outstanding Balance, Interest Rate, Monthly Payment")
 
-debt = Debt("Auto Loan", 49744.07, 5.29, 947)
-# debt = Debt("Auto Loan", 42000.00, 5.90, 687)
+
+while True:
+    try:
+        table_data = generate_amortization_schedule(debt)
+        break
+    except (ValueError, TypeError) as error:
+        print(f"\nERROR: {error}")
+        print("Please correct your monthly payment and try again.\n")
+
+        while True:
+            try:
+                debt_monthly_payment = input("Please enter a valid monthly payment: ")
+                debt = Debt(debt_name, debt_balance, debt_interest_rate, debt_monthly_payment)
+                break
+            except (ValueError, TypeError) as error:
+                print(f"\nERROR: {error}")
+
+print("\nDEBT INFORMATION:\n")  
 print(debt)
-try:
-    table_data = generate_amortization_schedule(debt)
-except ValueError as error:
-    print(f"\nERROR: {error}")
-    sys.exit(1)
-    
 total_interest = sum((row["interest_payment"] for row in table_data), Decimal("0.00"))
 
 print("------------------------------------------------------------")
@@ -43,7 +61,10 @@ print("------------------------------------------------------------")
 
 print("\nPAYOFF PROJECTION:\n")
 
-print(f"Months Until Payoff: {len(table_data)} months")
+payoff_months = len(table_data)
+month_label = "month" if payoff_months == 1 else "months"
+
+print(f"Months Until Payoff: {payoff_months} {month_label}")
 print(f"Total Principal: ${debt.balance:,.2f}")
 print(f"Total Interest: ${total_interest:,.2f}")
 print(f"Total Amount Paid: ${total_interest + debt.balance:,.2f}")
